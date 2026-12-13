@@ -10,6 +10,7 @@ polpol은 인천 폴리텍 II 대학 AI융합소프트웨어과 학생들이 이
 
 ## 목차
 
+- [스크린샷](#스크린샷)
 - [주요 기능](#주요-기능)
 - [기술 스택](#기술-스택)
 - [아키텍처](#아키텍처)
@@ -19,6 +20,24 @@ polpol은 인천 폴리텍 II 대학 AI융합소프트웨어과 학생들이 이
 - [API 개요](#api-개요)
 - [관련 문서](#관련-문서)
 - [라이선스](#라이선스)
+
+---
+
+## 스크린샷
+
+> 화면의 이력서, 프로젝트, 지원 내역은 모두 시연용 가상 데이터입니다.
+
+| 소개 | 메인 |
+| --- | --- |
+| ![소개](docs/screenshots/01-intro.png) | ![메인](docs/screenshots/02-main.png) |
+| **대시보드** | **대시보드 (다크 모드)** |
+| ![대시보드](docs/screenshots/03-dashboard.png) | ![다크 모드](docs/screenshots/09-dashboard-dark.png) |
+| **포트폴리오(이력서)** | **프로젝트** |
+| ![포트폴리오](docs/screenshots/04-portfolio.png) | ![프로젝트](docs/screenshots/05-projects.png) |
+| **지원 현황** | **커뮤니티** |
+| ![지원 현황](docs/screenshots/06-applications.png) | ![커뮤니티](docs/screenshots/07-community.png) |
+| **FAQ** | |
+| ![FAQ](docs/screenshots/08-faq.png) | |
 
 ---
 
@@ -64,20 +83,7 @@ polpol은 인천 폴리텍 II 대학 AI융합소프트웨어과 학생들이 이
 프론트엔드(SPA)와 백엔드(REST API)를 나눈 구조입니다.
 백엔드는 **Controller → Service → Repository(JPA) → MySQL** 계층을 따릅니다.
 
-```mermaid
-flowchart LR
-    subgraph Client
-        FE[React SPA<br/>Vite · Zustand · Axios<br/>:5173]
-    end
-    subgraph Backend[Spring Boot :8080]
-        F[JwtAuthenticationFilter] --> C[REST Controllers<br/>/api/**]
-        C --> S[Services]
-        S --> R[JPA Repositories]
-    end
-    FE -->|JSON + Bearer JWT| F
-    R --> DB[(MySQL 8<br/>Docker)]
-    S --> SMTP[SMTP<br/>이메일 인증]
-```
+![polpol Architecture](docs/images/architecture.png)
 
 - **인증 흐름**: 이메일 인증 → 회원가입 → 로그인 시 JWT 발급 → 프론트가 토큰을 저장하고 `Authorization: Bearer` 헤더로 보냅니다. `/api/auth/**`, `/api/faqs/**` 말고는 인증이 필요합니다.
 - **CORS**: `http://localhost:5173`에서 오는 요청을 허용합니다.
@@ -125,6 +131,7 @@ polpol/
 │   │   └── App.tsx                       # 라우팅, 보호된 경로
 │   ├── public/
 │   └── package.json
+├── docs/                                 # README용 스크린샷, 아키텍처 이미지
 ├── docker-compose.yml                    # 로컬 MySQL 8.0
 ├── architecture_erd.md                   # 아키텍처와 ERD
 ├── development_guide.md                  # 개발 가이드
